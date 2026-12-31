@@ -1,0 +1,31 @@
+# Netlify 部署配置：纯函数项目，无构建步骤
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/aligenie"
+  to = "/.netlify/functions/gateway"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/aligenie/*"
+  to = "/.netlify/functions/gateway"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/healthz"
+  to = "/.netlify/functions/gateway"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/"
+  to = "/.netlify/functions/gateway"
+  status = 200
+  force = true
