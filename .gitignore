@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+!.env.example
+.runtime/
+tools/node_modules/
+tools/package*.json
+pip_install.log
+*.key
