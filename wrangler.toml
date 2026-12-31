@@ -1,0 +1,10 @@
+name = "tmall-genie-llm-gateway"
+main = "workers/gateway.js"
+compatibility_date = "2026-01-01"
+
+# 非敏感配置；密钥用 `wrangler secret put` 或 Cloudflare 控制台 Variables and Secrets 添加：
+#   LLM_API_KEY / LLM_BASE_URL / LLM_MODEL / ALIGENIE_PATH_TOKEN / ALIGENIE_VERIFY_TOKEN
+[vars]
+LLM_TIMEOUT_MS = "5500"
+LLM_MAX_TOKENS = "600"
+MAX_SPEECH_CHARS = "150"
