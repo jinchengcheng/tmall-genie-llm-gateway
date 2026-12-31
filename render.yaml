@@ -1,0 +1,41 @@
+# Render Blueprint：在 Render 控制台选 New -> Blueprint，指向本仓库即可。
+# 免费 Hobby 实例：0.1 CPU / 512MB，15 分钟无入站流量休眠，下次请求约 1 分钟唤醒。
+services:
+  - type: web
+    name: tmall-genie-llm-gateway
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      # ---- 以下 3 个必须填（sync: false = 不在仓库里存值，部署时在控制台填写）----
+      - key: LLM_BASE_URL          # 例：https://api.deepseek.com/v1  或中转站的 .../v1
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL             # 例：deepseek-chat
+        sync: false
+      # ---- 可选调优项 ----
+      - key: LLM_TIMEOUT_SECONDS
+        value: "6.0"                # 留给模型的等待秒数，需小于天猫精灵平台超时
+      - key: LLM_MAX_TOKENS
+        value: "320"
+      - key: LLM_TEMPERATURE
+        value: "0.6"
+      - key: MAX_SPEECH_CHARS
+        value: "180"
+      - key: HISTORY_TURNS
+        value: "3"
+      # ---- 可选：回调路径口令 + 平台认证文件 ----
+      - key: ALIGENIE_PATH_TOKEN   # 回调 URL = https://<服务>.onrender.com/aligenie/<这个值>
+        sync: false
+      - key: ALIGENIE_VERIFY_TOKEN # 技能平台“下载认证文件”得到的文件内容
+        sync: false
+      # - key: ALIGENIE_VERIFY_FILE  # 可选：限定认证文件名 <hash>.txt，不填则任意 .txt 都返回上面内容
+      #   sync: false
